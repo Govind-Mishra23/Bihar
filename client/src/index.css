@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Global base resets ───────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-sm leading-5 text-gray-800;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Prevent blue flash on form inputs in Safari */
+  input,
+  select,
+  textarea {
+    @apply appearance-none;
+  }
+}
+
+/* ── Custom utility classes ───────────────────────────────────────────── */
+@layer components {
+  /* Government-style form input */
+  .form-input {
+    @apply block w-full rounded border border-gray-300 bg-white px-3 py-1.5
+           text-sm text-gray-900 shadow-sm placeholder-gray-400
+           focus:border-brand-500 focus:outline-none focus:ring-1
+           focus:ring-brand-500 disabled:bg-gray-50 disabled:text-gray-400;
+  }
+
+  .form-select {
+    @apply form-input cursor-pointer pr-8 bg-no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.5rem center;
+    background-size: 1.25em 1.25em;
+  }
+
+  .form-label {
+    @apply block text-xs font-medium uppercase tracking-wide text-gray-500 mb-1;
+  }
+
+  /* Primary action button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded
+           bg-brand-600 px-4 py-2 text-sm font-medium text-white
+           shadow-sm hover:bg-brand-700 focus:outline-none
+           focus:ring-2 focus:ring-brand-500 focus:ring-offset-2
+           active:bg-brand-800 disabled:cursor-not-allowed
+           disabled:bg-brand-300 transition-colors;
+  }
+
+  /* Secondary action button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded
+           border border-gray-300 bg-white px-4 py-2 text-sm font-medium
+           text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none
+           focus:ring-2 focus:ring-brand-500 focus:ring-offset-2
+           disabled:cursor-not-allowed disabled:opacity-50 transition-colors;
+  }
+
+  /* Danger button */
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded
+           bg-red-600 px-4 py-2 text-sm font-medium text-white
+           shadow-sm hover:bg-red-700 focus:outline-none
+           focus:ring-2 focus:ring-red-500 focus:ring-offset-2
+           disabled:opacity-50 transition-colors;
+  }
+
+  /* Card container */
+  .card {
+    @apply rounded-sm bg-white shadow-sm ring-1 ring-gray-200;
+  }
+
+  /* Sidebar nav link */
+  .nav-link {
+    @apply flex items-center gap-3 rounded px-3 py-2 text-sm font-medium
+           text-slate-300 hover:bg-slate-700 hover:text-white transition-colors;
+  }
+
+  .nav-link-active {
+    @apply bg-slate-700 text-white;
+  }
+
+  /* Status dot indicator */
+  .status-dot {
+    @apply inline-block h-2 w-2 rounded-full flex-shrink-0;
+  }
+}
+
+/* ── Scrollbar (Webkit) ───────────────────────────────────────────────── */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme("colors.slate.600") transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: theme("colors.slate.600");
+    border-radius: 2px;
+  }
+
+  /* Live pulse indicator */
+  .live-pulse {
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-ring {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.4;
+    }
+  }
+
+  /* Toast slide-in animation */
+  .toast-enter {
+    animation: slideInRight 0.22s ease-out;
+  }
+
+  @keyframes slideInRight {
+    from {
+      transform: translateX(110%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+}
